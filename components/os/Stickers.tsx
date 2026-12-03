@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, type MotionStyle } from "framer-motion";
 
 type Sticker =
   | {
@@ -120,8 +120,8 @@ export default function Stickers({
             }
             style={
               s.kind === "pill"
-                ? { backgroundColor: s.bg, color: s.color, ...s.pos }
-                : s.pos
+                ? { backgroundColor: s.bg, color: s.color, ...s.pos as MotionStyle}
+                : s.pos as MotionStyle
             }
           >
             {s.kind === "pill" ? s.label : <ImageSticker s={s} />}

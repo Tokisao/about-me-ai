@@ -1,5 +1,5 @@
 "use client";
-import { animate, motion, useDragControls, useMotionValue, type Variants } from "framer-motion";
+import { animate, motion,type MotionStyle, useDragControls, useMotionValue, type Variants } from "framer-motion";
 
 type Props = {
   title: string;
@@ -55,10 +55,10 @@ export default function Window({
       dragConstraints={desktopRef}
       onPointerDown={onFocus}
       style={
-        isMobile
-          ? { width: "100%" }
-          : { position: "absolute", width, zIndex: z, x, y, ...position }
-      }
+  (isMobile
+    ? { width: "100%" }
+    : { position: "absolute", width, zIndex: z, x, y, ...position }) as MotionStyle
+}
       className="flex flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-[5px_5px_0px_#162630]"
     >
       <div

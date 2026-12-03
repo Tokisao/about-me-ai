@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #F4FCFB;
+  color: #162630;
+}
+
+@layer components {
+  /* signature neo-brutalism card: white, dark outline, hard shadow, lifts on hover */
+  .nb-card {
+    @apply rounded-3xl border-2 border-ink bg-white shadow-[4px_4px_0px_#162630] transition-all hover:-translate-y-1 hover:shadow-[6px_6px_0px_#162630];
+  }
+  .nb-btn {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-ink px-6 py-3 font-medium shadow-[3px_3px_0px_#162630] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#162630] active:translate-y-0 active:shadow-[1px_1px_0px_#162630];
+  }
+}
+
+/* spinning vinyl */
+@keyframes spin-vinyl { to { transform: rotate(360deg); } }
+.vinyl { animation: spin-vinyl 5s linear infinite; }
+.vinyl[data-paused="true"] { animation-play-state: paused; }
+
+/* equalizer bars */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar { transform-origin: bottom; animation: eq 1.1s ease-in-out infinite; }
+.eq[data-paused="true"] .eq-bar { animation-play-state: paused; transform: scaleY(0.2); }
+
+:focus-visible { outline: 3px solid #2D7DD2; outline-offset: 3px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl, .eq-bar, .pulse-dot { animation: none !important; }
+}
